@@ -14,7 +14,6 @@ You can create these directories using the following commands:
 mkdir -p ~/garage/data
 mkdir -p ~/garage/meta
 mkdir -p ~/garage/config
-cd ~/garage-s3
 ```
 
 ```yaml
@@ -41,7 +40,7 @@ Generate a secret key using the following commands:
 
 ```bash
 # Windows
-$bs = New-Object Byte[](32); [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bs); Set-Content 'secret.key' -Encoding Byte -Value $bs
+$bs = New-Object Byte[](32); [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bs); [Convert]::ToBase64String($bs)
 
 # Linux / MacOS
 openssl rand -hex 32
