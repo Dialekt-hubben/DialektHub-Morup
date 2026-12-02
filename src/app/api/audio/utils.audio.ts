@@ -69,7 +69,7 @@ export function retrieveAudioMimeType(key: string) {
 
     switch (extension) {
         case "mp3":
-            return "audio/mpeg";
+            return "audio/mp3";
         case "wav":
             return "audio/wav";
         case "ogg":
