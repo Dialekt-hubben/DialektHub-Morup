@@ -5,7 +5,7 @@ import { AdminSignup, AdminUserForm, AdminUserUpdate, UserRole } from "@/types/a
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createUser, generateRandomPassword, updateUser } from "@/actions/auth";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./SignupForm.module.css";
 import { redirect } from "next/navigation";
 import { FeedbackMessage } from "@/components/FeedbackMessage";
@@ -27,6 +27,8 @@ export function SignupForm({
     const [generatedPassword, setGeneratedPassword] = useState("");
     const [copyMessage, setCopyMessage] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const mouseClickOutsideModal = useRef(false);
+
     const {
         register,
         handleSubmit,
@@ -94,9 +96,24 @@ export function SignupForm({
     };
 
     return (
+        // Om mouseClickOutsideModal.current är true, betyder det att klicket startade utanför modalen.
+        // Om mouseClickOutsideModal.current är false, betyder det att klicket startade inuti modalen.
+        // onClick används för att stänga modalen, men bara om klicket startade utanför modalen.
         <div
             className={styles.backdrop}
-            onClick={(event) => event.target === event.currentTarget && onClose()}>
+            onMouseDown={(eventModal) => {
+                mouseClickOutsideModal.current =
+                    eventModal.target === eventModal.currentTarget;
+            }}
+            onClick={(eventModal) => {
+                if (
+                    mouseClickOutsideModal.current &&
+                    eventModal.target === eventModal.currentTarget
+                ) {
+                    onClose();
+                }
+                mouseClickOutsideModal.current = false;
+            }}>
             <form className={styles.modal} onSubmit={handleSubmit(onSubmit)}>
                 {/* Registrera en ny användare */}
                 <section className={styles.formSection}>
