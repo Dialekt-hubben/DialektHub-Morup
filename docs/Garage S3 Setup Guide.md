@@ -57,7 +57,7 @@ replication_factor = 1
 
 rpc_bind_addr = "[::]:3901"
 rpc_public_addr = "127.0.0.1:3901"
-rpc_secret = "secret"
+rpc_secret = "<secret>"
 
 [s3_api]
 s3_region = "garage"
@@ -72,8 +72,8 @@ index = "index.html"
 
 [admin]
 api_bind_addr = "[::]:3903"
-admin_token = "secret"
-metrics_token = "secret"
+admin_token = "<secret>"
+metrics_token = "<secret>"
 ```
 
 Make sure you can start the Garage S3 service by running the following command:
@@ -104,33 +104,36 @@ Set-Alias -Name garage -Value "docker exec -ti <container name> /garage"
 
 # Step 4: Initialize Garage S3
 
-Get the node ID of the Garage S3 service by running the following command:
+Copy the `ID` from the output of the following command and save it for later use:
 
 ```bash
-sudo garage /garage status
+sudo garage status
 ```
 
-Set the capacity of the Garage S3 service e.g 5GB and past the node ID in the following command to assign the capacity to the node:
+Set the capacity of the Garage S3 service e.g 5G = 5 GigaBytes and past the `ID` you copied earlier in the following command:
 
 ```bash
-sudo garage layout assign -z dc1 -c [CAPACITY] [YOUR_NODE_ID]
+sudo garage layout assign -z dc1 -c <CAPACITY> <YOUR_NODE_ID>
 ```
 
-To apply the layout, run the following command:
+If everything is set up correctly, you can apply the layout to the Garage S3 service by running the following command:
 
 ```bash
 sudo garage layout apply --version 1
 ```
 
-Create a user key for accessing the Garage S3 service. Replace `[USER-KEY]` with your desired key name e.g `JohnDoeKey` and run the following command:
+Create a user key for accessing the Garage S3 service. Replace `<USER-KEY>` with your desired key name e.g `JohnDoeKey`. The output from the command will display the `Key ID = Access Key` and `Secret Key` for the user key. Make sure to save them for later use.
 
 ```bash
-sudo garage key create [USER-KEY]
+sudo garage key create <USER-KEY>
 ```
-Create a bucket in the Garage S3 service. Replace `[BUCKET-NAME]` with your desired bucket name e.g `mybucket` and run the following command:
+
+Create a bucket in the Garage S3 service. Replace `<BUCKET-NAME>` with your desired bucket name e.g `mybucket` and run the following command:
+
 ```bash
-sudo garage bucket create [BUCKET-NAME]
+sudo garage bucket create <BUCKET-NAME>
 ```
+
 Grant access to the bucket for the user key. Replace `[BUCKET-NAME]` with your desired bucket name e.g `mybucket` and `[USER-KEY]` with your desired key name e.g `JohnDoeKey` and run the following command:
 
 - `--read`: Grants read access to the bucket.
@@ -138,5 +141,7 @@ Grant access to the bucket for the user key. Replace `[BUCKET-NAME]` with your d
 - `--owner`: Grants ownership access to the bucket.
 
 ```bash
-sudo garage bucket allow [BUCKET-NAME] --read --write --owner --key [USER-KEY]
+sudo garage bucket allow <BUCKET-NAME> --read --write --owner --key <USER-KEY>
 ```
+
+You can now use the Garage S3 service with your preferred S3 client. Use the `Access Key`, `Secret Key` and region `garage` generated earlier for authentication, and connect to the Garage S3 service at `http://localhost:3900`.
