@@ -11,13 +11,12 @@ export const DialectWordTableResponse = z.object({
     userName: z.string().nullable(),
     nationalWord: z.string().nullable(),
     fileName: z.string().nullable(),
-    soundFileUrl: z.string().nullable().optional(),
 });
 export type DialectWordTableResponse = z.infer<typeof DialectWordTableResponse>;
 
 export const baseDialectWordSchema = z.object({
     dialectWord: z.string().min(1, "Dialekt ord är obligatoriskt"),
-    nationalWord: z.string().min(1, "Nationellt ord är obligatoriskt")
+    nationalWord: z.string().min(1, "Nationellt ord är obligatoriskt"),
 });
 
 // TypeScript interface for add word

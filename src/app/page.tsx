@@ -5,7 +5,6 @@ import SearchField from "@/components/Searchfield";
 import Link from "next/link";
 import { GetAllDialectwords } from "@/actions/dialectwords";
 import { getInactiveUserSession } from "@/lib/auth";
-import { generateS3Urls } from "@/actions/soundfileUrl";
 import { UserRole } from "@/types/auth";
 import SoundButton from "@/components/SoundButton";
 
@@ -26,19 +25,6 @@ export default async function Home({ searchParams }: params) {
     const totalPages = Math.ceil(res.totalResults / 10); // 10 is the pageSize;
 
     const userSession = await getInactiveUserSession();
-
-    // Generera URL:er bara för de ljudfiler som visas på den här sidan.
-    const filenames = res.rawData
-        .map((item) => item.fileName)
-        .filter((fileName) => Boolean(fileName))
-        .filter((fileName) => fileName !== null);
-    const soundFileUrls = await generateS3Urls(filenames);
-
-    // loopa igenom res.data och lägg till soundFileUrl för varje objekt som har en fileName
-    const tableDataWithUrls = res.rawData.map((item) => ({
-        ...item,
-        soundFileUrl: item.fileName ? soundFileUrls[item.fileName] : null, // Lägg till soundFileUrl baserat på fileName
-    }));
 
     return (
         <main>
@@ -66,12 +52,12 @@ export default async function Home({ searchParams }: params) {
                                     </>
                                 )
                             }>
-                            {tableDataWithUrls.map((item) => (
+                            {res.rawData.map((item) => (
                                 <TableRow key={item.id}>
                                     <TableCell>{item.word}</TableCell>
                                     <TableCell>
-                                        {item.soundFileUrl && (
-                                            <SoundButton url={item.soundFileUrl} />
+                                        {item.fileName && (
+                                            <SoundButton filename={item.fileName} />
                                         )}
                                     </TableCell>
                                     <TableCell>{item.nationalWord}</TableCell>

@@ -51,8 +51,6 @@ async function Page(params: Params) {
         );
     }
 
-    console.log({ users });
-
     return (
         <main className={styles.main}>
             <Pagination page={page} totalPages={totalCount} />
