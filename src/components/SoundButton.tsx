@@ -4,14 +4,15 @@ import { useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "./SoundIcon";
 
 type SoundButtonProps = {
-    url: string;
+    filename: string;
 };
 
-export default function SoundButton({ url }: SoundButtonProps) {
+export default function SoundButton({ filename }: SoundButtonProps) {
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);
 
     const togglePlayback = async () => {
+        const url = `/api/audio?key=${encodeURIComponent(filename)}`;
         const audio = audioRef.current ?? new window.Audio(url);
         audioRef.current = audio;
 

@@ -108,8 +108,8 @@ export default function AdminTable({ tableData }: AdminTableProps) {
                         <TableRow>
                             <TableCell>{item.word}</TableCell>
                             <TableCell>
-                                {item.fileName && item.soundFileUrl && (
-                                    <SoundButton url={item.soundFileUrl} />
+                                {item.fileName && (
+                                    <SoundButton filename={item.fileName} />
                                 )}
                             </TableCell>
                             <TableCell>{item.nationalWord}</TableCell>
