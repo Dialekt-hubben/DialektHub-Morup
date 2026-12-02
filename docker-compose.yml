@@ -82,6 +82,8 @@ services:
         depends_on:
             # S3Ninja:
             #     condition: service_healthy
+            Garage:
+                condition: service_healthy
             migrator:
                 condition: service_completed_successfully
         command: ["node", "server.js"]
