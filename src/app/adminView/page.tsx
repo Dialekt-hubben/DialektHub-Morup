@@ -4,7 +4,7 @@ import AdminTable from "@/components/Admin/AdminTable";
 import SearchField from "@/components/Searchfield";
 import { GetAllDialectwords } from "@/actions/dialectwords";
 import { getAdminSession } from "@/lib/auth";
-import { generateS3Urls } from "@/actions/soundfileUrl";
+// import { generateS3bite64data, generateS3Urls } from "@/actions/soundfileUrl";
 
 type Params = {
     searchParams: Promise<{
@@ -24,20 +24,6 @@ export default async function AdminView({ searchParams }: Params) {
     });
     const totalPages = Math.ceil(res.totalResults / 10);
 
-    // Generera URL:er bara för de ljudfiler som visas på den här sidan.
-    const filenames = res.rawData
-        .map((item) => item.fileName)
-        .filter((fileName): fileName is string => Boolean(fileName));
-    const soundFileUrls = await generateS3Urls(filenames);
-
-    // loopa igenom res.data och lägg till soundFileUrl för varje objekt som har en fileName
-    const tableDataWithUrls = res.rawData
-        // .filter((item) => item.fileName) // Filtrera bara de objekt som har en fileName
-        .map((item) => ({
-            ...item,
-            soundFileUrl: soundFileUrls[item.fileName as string] || null, // Lägg till soundFileUrl baserat på fileName
-        }));
-
     return (
         <main>
             <div className={styles.tableContainerWrapper}>
@@ -46,7 +32,7 @@ export default async function AdminView({ searchParams }: Params) {
                         <SearchField />
                         <Pagination page={+page} totalPages={totalPages} />
                         <AdminTable
-                            tableData={tableDataWithUrls}
+                            tableData={res.rawData}
                         />
                     </div>
                     <Pagination page={+page} totalPages={totalPages} />
