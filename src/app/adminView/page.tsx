@@ -4,7 +4,6 @@ import AdminTable from "@/components/Admin/AdminTable";
 import SearchField from "@/components/Searchfield";
 import { GetAllDialectwords } from "@/actions/dialectwords";
 import { getAdminSession } from "@/lib/auth";
-// import { generateS3bite64data, generateS3Urls } from "@/actions/soundfileUrl";
 
 type Params = {
     searchParams: Promise<{
