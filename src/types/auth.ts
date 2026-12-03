@@ -42,10 +42,12 @@ export const AdminUserUpdate = AdminUserFields.extend({
     id: z.string().min(1),
     password: z
         .string()
-        .min(8, {
-            message: "Lösenordet måste vara minst 8 tecken långt",
-        })
-        .optional(),
+        .optional()
+        .or(
+            z.string().min(8, {
+                message: "Lösenordet måste vara minst 8 tecken långt",
+            }),
+        ),
 });
 
 export const AdminUserForm = AdminUserUpdate.extend({

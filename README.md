@@ -48,8 +48,13 @@ Then that value is used by the app when you run the dev server.
 ### Do this in the terminal before starting the app:
 
 ```bash
-Remove-Item Env:S3_ENDPOINT
 Remove-Item Env:MYSQL_DATABASE
+
+Remove-Item Env:S3_ACCESS_KEY
+Remove-Item Env:S3_SECRET_KEY
+Remove-Item Env:S3_REGION
+Remove-Item Env:S3_BUCKET_NAME
+Remove-Item Env:S3_ENDPOINT
 Remove-Item Env:DATABASE_URL
 
 $env:S3_ENDPOINT

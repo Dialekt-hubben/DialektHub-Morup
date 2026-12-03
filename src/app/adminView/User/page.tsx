@@ -7,7 +7,7 @@ import Link from "next/link";
 import { deleteUser, getUsers } from "@/actions/auth";
 import z from "zod";
 import { AuthUser } from "@/types/auth";
-import { auth } from "@/lib/auth";
+import { auth, getAdminSession } from "@/lib/auth";
 import { headers } from "next/headers";
 import ConfirmUserDeletionDialog from "@/components/Admin/ConfirmUserDeletionDialog";
 import { UserSignupButton } from "@/components/Admin/UserSignupButton";
@@ -32,6 +32,8 @@ const formatDate = new Intl.DateTimeFormat("sv-SE", {
 });
 
 async function Page(params: Params) {
+    await getAdminSession();
+
     const parsedParams = await Params.safeParseAsync(params);
     const session = await auth.api.getSession({
         headers: await headers(),
