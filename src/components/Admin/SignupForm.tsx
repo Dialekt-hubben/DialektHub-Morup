@@ -40,8 +40,8 @@ export function SignupForm({
         resolver: zodResolver(AdminUserForm),
         // Om det finns en användare att redigera, fyller vi formuläret med dens data och ett tomt lösenord.
         defaultValues: user
-            ? { ...user, password: "" }
-            : { id: "", name: "", email: "", password: "", role: UserRole.enum.user },
+            ? { ...user }
+            : { id: "", name: "", email: "", role: UserRole.enum.user },
     });
 
     // Håller e-postadressen och lösenordet synkroniserad med formulärdatan för att kunna kopiera dem.
