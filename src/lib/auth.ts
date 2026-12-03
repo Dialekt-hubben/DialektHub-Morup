@@ -22,11 +22,20 @@ export const auth = betterAuth({
                 required: false,
                 defaultValue: "user",
             },
+            mustChangePassword: {
+                type: "boolean",
+                required: false,
+                defaultValue: false,
+            },
+        },
+        deleteUser: {
+            enabled: true,
         },
     },
     emailAndPassword: {
         enabled: true,
         minPasswordLength: 8,
+        autoSignIn: false,
     },
     // "nextCookies" is always need to be placed last in the plugins array
     plugins: [nextCookies()],
@@ -71,3 +80,5 @@ export async function getInactiveUserSession(): Promise<AuthUser | null> {
     });
     return session?.user as AuthUser | null;
 }
+
+

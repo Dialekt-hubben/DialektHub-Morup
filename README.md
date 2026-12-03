@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+### Set up Garage S3
+
+Follow the steps on [Garage S3 Setup Guide](docs/Garage%20S3%20Setup%20Guide.md) to set up Garage S3 for this project.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
@@ -44,8 +48,13 @@ Then that value is used by the app when you run the dev server.
 ### Do this in the terminal before starting the app:
 
 ```bash
-Remove-Item Env:S3_ENDPOINT
 Remove-Item Env:MYSQL_DATABASE
+
+Remove-Item Env:S3_ACCESS_KEY
+Remove-Item Env:S3_SECRET_KEY
+Remove-Item Env:S3_REGION
+Remove-Item Env:S3_BUCKET_NAME
+Remove-Item Env:S3_ENDPOINT
 Remove-Item Env:DATABASE_URL
 
 $env:S3_ENDPOINT
