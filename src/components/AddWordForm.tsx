@@ -97,12 +97,6 @@ function AddWordForm() {
                     Avbryt
                 </Link>
             </form>
-            {recordingSoundFile && (
-                <>
-                    <p>Inspelning pågår...</p>
-                    <pre>{recordingSoundFile.name}</pre>
-                </>
-            )}
         </div>
     );
 }
