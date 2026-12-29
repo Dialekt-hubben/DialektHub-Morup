@@ -138,7 +138,7 @@ export async function CreateDialectWord(data: addDialectWordServer) {
             // Om det inte finns, skapa ett nytt nationellt ord och hämta dess ID
             const insertedNationalWord = await transactionContext
                 .insert(nationalWordTable)
-                .values({ word: nationalWord.toLowerCase() })
+                .values({ word: nationalWord })
                 .$returningId();
             nationalWordId = insertedNationalWord[0].id;
         }
@@ -166,7 +166,7 @@ export async function CreateDialectWord(data: addDialectWordServer) {
         }
 
         await transactionContext.insert(dialectWordTable).values({
-            word: dialectWord.toLowerCase(),
+            word: dialectWord,
             userId: currentUser.user.id,
             nationalWordId: nationalWordId,
             soundFileId: soundFileId ? soundFileId.id : undefined,
@@ -179,11 +179,11 @@ export async function UpdateDialectWord(data: updateDialectWord) {
     const currentUser = await auth.api.getSession({
         headers: await headers(),
     });
-    
+
     if (!currentUser) {
         throw new Error("User must be logged in to update a dialect word.");
     }
-    
+
     const parsedData = updateDialectWord.safeParse(data);
     console.log("Updating dialect word with data:", data);
 
@@ -193,8 +193,6 @@ export async function UpdateDialectWord(data: updateDialectWord) {
 
     // Normalize the input words to ensure consistency in the database.
     const updateWord = parsedData.data;
-    const normalizedDialectWord = updateWord.dialectWord.toLowerCase();
-    const normalizedNationalWord = updateWord.nationalWord.toLowerCase();
 
     try {
         // Check if a dialect word with the given id exists.
@@ -216,18 +214,24 @@ export async function UpdateDialectWord(data: updateDialectWord) {
             const existingNationalWord = await transactionContext
                 .select({ id: nationalWordTable.id })
                 .from(nationalWordTable)
-                .where(eq(nationalWordTable.word, normalizedNationalWord))
+                .where(eq(nationalWordTable.word, updateWord.nationalWord))
                 .limit(1);
 
             let nationalWordId = existingNationalWord.at(0)?.id;
+            console.log({ updateWord, nationalWordId });
 
             // If there isn't an existing national word that matches the input, create a new one and use its ID.
             if (!nationalWordId) {
                 const insertedNationalWord = await transactionContext
                     .insert(nationalWordTable)
-                    .values({ word: normalizedNationalWord })
+                    .values({ word: updateWord.nationalWord })
                     .$returningId();
                 nationalWordId = insertedNationalWord[0].id;
+            } else {
+                await transactionContext
+                    .update(nationalWordTable)
+                    .set({ word: updateWord.nationalWord })
+                    .where(eq(nationalWordTable.id, nationalWordId));
             }
 
             // Block duplicate pairs of dialect word and national word.
@@ -236,7 +240,7 @@ export async function UpdateDialectWord(data: updateDialectWord) {
                 .from(dialectWordTable)
                 .where(
                     and(
-                        eq(dialectWordTable.word, normalizedDialectWord),
+                        eq(dialectWordTable.word, updateWord.dialectWord),
                         eq(dialectWordTable.nationalWordId, nationalWordId),
                         sql`${dialectWordTable.id} <> ${updateWord.id}`, // Exclude the current row from the duplicate check.
                     ),
@@ -301,7 +305,7 @@ export async function UpdateDialectWord(data: updateDialectWord) {
             await transactionContext
                 .update(dialectWordTable)
                 .set({
-                    word: normalizedDialectWord,
+                    word: updateWord.dialectWord,
                     nationalWordId,
                     soundFileId: nextSoundFileId ?? null,
                 })
