@@ -30,8 +30,8 @@ function Table({ title, actions, headerColumns, children }: Props) {
             <table className={styled.table}>
                 <thead>
                     <TableRow>
-                        {headerColumns.map((column) => (
-                            <th key={column}>{column}</th>
+                        {headerColumns.map((column, index) => (
+                            <th key={index}>{column}</th>
                         ))}
                     </TableRow>
                 </thead>

@@ -36,6 +36,18 @@ a {
     text-decoration: none;
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+}
+
 .footer {
     margin-top: 2rem;
     padding: 1rem;
@@ -59,9 +71,13 @@ a {
         background-color: var(--color-blue);
         color: white;
     }
+
     &:disabled {
         background-color: hsl(from var(--color-blue) h s 80%);
         cursor: not-allowed;
+    }
+    &:hover{
+        cursor: pointer;
     }
 }
 
