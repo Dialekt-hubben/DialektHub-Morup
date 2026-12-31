@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import styles from "./AdminTable.module.css";
 import {
     DialectWordTableResponse,
@@ -12,6 +12,7 @@ import SoundButton from "../SoundButton";
 import EditWordForm from "./EditWordForm";
 import Link from "next/link";
 import { Table, TableCell, TableRow } from "../Table";
+import { FeedbackMessage } from "../FeedbackMessage";
 
 type AdminTableProps = {
     tableData: DialectWordTableResponse[] | null;
@@ -28,18 +29,6 @@ export default function AdminTable({ tableData }: AdminTableProps) {
         ...row,
         ...rowOverrides[row.id],
     }));
-
-    // När en rad har sparats, visa "Sparat" i 2.5 sekunder innan det försvinner
-    useEffect(() => {
-        if (savedRowId === null) {
-            return;
-        }
-
-        const timerId = setTimeout(() => {
-            setSavedRowId(null);
-        }, 2500);
-        return () => clearTimeout(timerId);
-    }, [savedRowId]);
 
     // Hanterar start av redigering av en rad, lägg till fler fält här om du vill redigera mer än orden
     const startEdit = (item: DialectWordTableResponse) => {
@@ -141,7 +130,7 @@ export default function AdminTable({ tableData }: AdminTableProps) {
                                         Edit
                                     </button>
                                     {savedRowId === item.id && (
-                                        <span className={styles.savedText}>Sparat</span>
+                                        <FeedbackMessage message="Sparat" />
                                     )}
                                 </div>
                             </TableCell>
