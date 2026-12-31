@@ -7,8 +7,11 @@ import styles from "./AddWordForm.module.css";
 import Link from "next/link";
 import { CreateDialectWord } from "@/actions/dialectwords";
 import useAudio from "./Audio";
+import { FeedbackMessage } from "./FeedbackMessage";
+import { useState } from "react";
 
 function AddWordForm() {
+    const [isSaved, setIsSaved] = useState(false);
     const {
         recordingSoundFile,
         isRecording,
@@ -27,8 +30,10 @@ function AddWordForm() {
     });
 
     const onSubmit = async (data: addDialectWordClient) => {
+        setIsSaved(false);
         try {
             await CreateDialectWord(data);
+            setIsSaved(true);
         } catch (error) {
             if (error instanceof Error) {
                 setError("root", {
@@ -96,6 +101,7 @@ function AddWordForm() {
                 <Link href="/" className="btn primary">
                     Avbryt
                 </Link>
+                {isSaved && <FeedbackMessage message="Ordet sparades!" />}
             </form>
         </div>
     );
